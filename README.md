@@ -6,7 +6,7 @@
 
 **A water reminder for Wear OS with a face.** Enter your weight, height and age once. DropBuddy works out how much water you need today, splits it into glasses and spreads them evenly between waking up and going to bed. A little glass drop with big blue eyes fills up as you drink, looks up thirstily when a glass is due and dozes off at night.
 
-[**⬇ Download APK**](https://github.com/iachimciucprojects-netizen/DropBuddy/releases/latest/download/DropBuddy-0.1.0.apk) · [**Install**](#install) · [**Report an issue**](https://github.com/iachimciucprojects-netizen/DropBuddy/issues/new)
+[**⬇ Download APK**](https://github.com/iachimciucprojects-netizen/DropBuddy/releases/latest/download/DropBuddy-0.1.1.apk) · [**Install**](#install) · [**Report an issue**](https://github.com/iachimciucprojects-netizen/DropBuddy/issues/new)
 
 <p align="center">
   <img src="assets/screens.png" width="900" alt="Thirsty drop, happy drop after a glass, half-full drop, today's plan">
@@ -37,14 +37,14 @@ This is a friendly habit helper, not medical advice. Ask a doctor if you have ki
 
 ## Settings
 
-Weight, height, age, glass size, wake-up time, bedtime and reminders on/off. Change each value with − / + or the crown. Settings open on first launch.
+Weight, height, age, glass size, wake-up time, bedtime and reminders on/off. Change each value with − / + or the crown. Settings open on first launch. **Reset today** clears today's glasses (tap twice to confirm).
 
 ## Install
 
-**Easiest:** [download DropBuddy-0.1.0.apk](https://github.com/iachimciucprojects-netizen/DropBuddy/releases/latest/download/DropBuddy-0.1.0.apk), turn on Wi-Fi debugging on the watch (Settings → Developer options) and run:
+**Easiest:** [download DropBuddy-0.1.1.apk](https://github.com/iachimciucprojects-netizen/DropBuddy/releases/latest/download/DropBuddy-0.1.1.apk), turn on Wi-Fi debugging on the watch (Settings → Developer options) and run:
 
 ```sh
-adb install -r DropBuddy-0.1.0.apk
+adb install -r DropBuddy-0.1.1.apk
 ```
 
 No computer? Install it from your phone with an app such as Wear Installer or Bugjaeger.
