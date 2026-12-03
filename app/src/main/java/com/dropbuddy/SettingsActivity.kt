@@ -11,6 +11,7 @@ class SettingsActivity : Activity() {
 
     private lateinit var col: LinearLayout
     private lateinit var scroll: ScrollView
+    private var confirmReset = false
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -47,6 +48,27 @@ class SettingsActivity : Activity() {
         col.addView(Ui.row(this, "Напоминания", if (p.remind) "Вкл" else "Выкл") {
             Water.prefs(this).edit().putBoolean("remind", !p.remind).apply()
             Reminders.schedule(this)
+            build()
+        })
+        // Two taps so a stray touch doesn't wipe the day.
+        val drunk = Water.drunk(this)
+        val resetValue = when {
+            drunk == 0 -> "Пока ничего не выпито"
+            confirmReset -> "Нажмите ещё раз"
+            else -> "Выпито: $drunk стак."
+        }
+        col.addView(Ui.row(this, "Сбросить сегодня", resetValue) {
+            if (Water.drunk(this) == 0) return@row
+            if (!confirmReset) {
+                confirmReset = true
+            } else {
+                Water.add(this, -Water.drunk(this))
+                confirmReset = false
+                getSystemService(android.os.Vibrator::class.java)
+                    ?.vibrate(android.os.VibrationEffect.createOneShot(120, 255))
+                getSystemService(android.app.NotificationManager::class.java).cancel(Reminders.NOTIF_ID)
+                Reminders.schedule(this)
+            }
             build()
         })
         col.addView(Ui.button(this, "Готово") { finish() })
