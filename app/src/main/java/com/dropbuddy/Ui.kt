@@ -9,12 +9,15 @@ import android.view.View
 import android.widget.LinearLayout
 import android.widget.TextView
 
-/** Small helpers so every screen shares the same black / pale-blue look. */
+/**
+ * Small helpers so every screen shares the same look: the amber and sage on black palette of
+ * WristEyes, DropBuddy and Air Move.
+ */
 object Ui {
-    val PALE = Color.rgb(205, 228, 250)
-    val ACCENT = Color.rgb(90, 170, 240)
-    val DIM = Color.rgb(120, 150, 185)
-    val CARD = Color.rgb(16, 30, 52)
+    val PALE = Color.rgb(238, 235, 221)
+    val ACCENT = Color.rgb(232, 165, 75)
+    val DIM = Color.rgb(163, 173, 133)
+    val CARD = Color.rgb(32, 35, 26)
 
     fun screen(c: Context) = c.resources.displayMetrics.let { minOf(it.widthPixels, it.heightPixels) }
 

@@ -44,8 +44,9 @@ class DropView(context: Context) : View(context) {
     private var nextWander = 0L
     private var splashStart = -1L
 
-    private val pale = Color.rgb(205, 228, 250)
-    private val accent = Color.rgb(90, 170, 240)
+    // Shared palette: amber for progress and alerts, sage for quiet text. The water stays blue.
+    private val pale = Ui.PALE
+    private val accent = Ui.ACCENT
 
     private val fill = Paint(Paint.ANTI_ALIAS_FLAG)
     private val stroke = Paint(Paint.ANTI_ALIAS_FLAG).apply {
@@ -115,19 +116,20 @@ class DropView(context: Context) : View(context) {
         irisR = eyeW * 0.39f
 
         glass.shader = RadialGradient(cx - r * 0.3f, cy - r * 0.4f, r * 1.6f,
-            Color.rgb(26, 46, 78), Color.rgb(8, 16, 32), Shader.TileMode.CLAMP)
+            Color.rgb(38, 42, 34), Color.rgb(8, 9, 7), Shader.TileMode.CLAMP)
         water.shader = LinearGradient(0f, tipY, 0f, cy + r,
             Color.rgb(120, 196, 250), Color.rgb(28, 78, 168), Shader.TileMode.CLAMP)
         waterBack.shader = LinearGradient(0f, tipY, 0f, cy + r,
             Color.rgb(70, 140, 215), Color.rgb(18, 50, 120), Shader.TileMode.CLAMP)
         sclera.shader = RadialGradient(-eyeW * 0.12f, -eyeH * 0.18f, eyeH * 0.62f,
-            intArrayOf(Color.WHITE, Color.rgb(232, 238, 246), Color.rgb(178, 198, 224)),
+            intArrayOf(Color.WHITE, Color.rgb(242, 239, 230), Color.rgb(204, 199, 182)),
             floatArrayOf(0f, 0.55f, 1f), Shader.TileMode.CLAMP)
         lidShade.shader = LinearGradient(0f, -eyeH / 2, 0f, -eyeH * 0.1f,
-            Color.argb(90, 10, 20, 40), Color.TRANSPARENT, Shader.TileMode.CLAMP)
+            Color.argb(90, 12, 12, 8), Color.TRANSPARENT, Shader.TileMode.CLAMP)
         iris.shader = RadialGradient(0f, irisR * 0.1f, irisR,
-            intArrayOf(Color.rgb(160, 215, 245), Color.rgb(84, 156, 220),
-                Color.rgb(40, 92, 168), Color.rgb(18, 44, 96)),
+            // Amber around the pupil fading into sage, like the author's own eyes.
+            intArrayOf(Color.rgb(246, 196, 112), Color.rgb(222, 152, 62),
+                Color.rgb(146, 156, 112), Color.rgb(52, 58, 40)),
             floatArrayOf(0f, 0.45f, 0.82f, 1f), Shader.TileMode.CLAMP)
     }
 
@@ -194,7 +196,7 @@ class DropView(context: Context) : View(context) {
         canvas.drawText(title, cx, height * 0.858f, text)
         text.isFakeBoldText = false
         text.textSize = s * 0.048f
-        text.color = if (subtitleAlert) accent else Color.argb(200, 205, 228, 250)
+        text.color = if (subtitleAlert) accent else Ui.DIM
         canvas.drawText(subtitle, cx, height * 0.915f, text)
 
         postInvalidateOnAnimation()
@@ -209,7 +211,7 @@ class DropView(context: Context) : View(context) {
     private fun drawRing(c: Canvas) {
         val rr = s / 2 - s * 0.035f
         stroke.strokeWidth = s * 0.022f
-        stroke.color = Color.rgb(22, 38, 62)
+        stroke.color = Ui.CARD
         c.drawCircle(cx, height / 2f, rr, stroke)
         if (progress > 0f) {
             stroke.color = accent
@@ -327,7 +329,7 @@ class DropView(context: Context) : View(context) {
         shaderMatrix.setTranslate(px, py)
         iris.shader.setLocalMatrix(shaderMatrix)
         c.drawCircle(px, py, irisR, iris)
-        fill.color = Color.rgb(8, 14, 30)
+        fill.color = Color.rgb(10, 10, 8)
         c.drawCircle(px, py, irisR * 0.44f, fill)
         fill.color = Color.WHITE
         c.drawCircle(px - irisR * 0.30f, py - irisR * 0.36f, irisR * 0.22f, fill)
