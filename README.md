@@ -1,3 +1,5 @@
+<p align="center"><strong>English</strong> · <a href="README.ru.md">Русский</a></p>
+
 <p align="center">
   <img src="assets/drop.png" width="200" alt="DropBuddy, a water drop with big glossy amber eyes">
 </p>
